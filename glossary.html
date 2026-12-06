@@ -8,67 +8,72 @@
 :root {
   --bg: #0f1420; --card-bg: #1a2032; --card-border: #2a3348;
   --text-main: #e8ecf4; --text-sub: #9aa5b8; --accent: #4f8cff;
-  --up: #ef5350; --down: #26a69a; --warn: #f4b942;
+  --up: #ef5350; --down: #26a69a;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif; font-size: 14px; line-height: 1.6; }
+body { background: var(--bg); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.6; }
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.header { background: #111827; padding: 14px 16px; border-bottom: 1px solid var(--card-border); }
-.header h1 { font-size: 1.1rem; font-weight: 700; }
-.header .meta { font-size: 0.8rem; color: var(--text-sub); margin-top: 4px; }
-.header .back-link { font-size: 0.85rem; color: var(--accent); margin-top: 6px; display: inline-block; }
-.controls { padding: 14px 16px; }
-.search-box { width: 100%; padding: 10px 14px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-main); font-size: 0.9rem; outline: none; }
-.search-box:focus { border-color: var(--accent); }
-.cat-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.cat-btn { padding: 5px 12px; border: 1px solid var(--card-border); border-radius: 20px; background: transparent; color: var(--text-sub); cursor: pointer; font-size: 0.8rem; }
-.cat-btn.active { background: rgba(79,140,255,0.15); border-color: var(--accent); color: var(--accent); }
-.terms-container { padding: 0 16px 16px; }
-.term-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
-.term-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-bottom: 10px; }
-.term-name { font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
-.term-reading { font-size: 0.8rem; color: var(--text-sub); }
-.term-english { font-size: 0.85rem; color: var(--accent); }
-.term-category { margin-left: auto; font-size: 0.75rem; background: rgba(79,140,255,0.15); color: var(--accent); padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
-.term-description { color: var(--text-main); line-height: 1.65; font-size: 0.88rem; }
-.term-meta { font-size: 0.72rem; color: var(--text-sub); margin-top: 10px; }
-.no-results { text-align: center; padding: 40px; color: var(--text-sub); font-size: 0.9rem; }
-.footer { background: #111827; border-top: 1px solid var(--card-border); padding: 12px 16px; font-size: 0.75rem; color: var(--text-sub); text-align: center; margin-top: 8px; }
+
+.site-header {
+  background: #111827;
+  border-bottom: 1px solid var(--card-border);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.site-header h1 { font-size: 1.1em; font-weight: 700; }
+.site-header .meta { font-size: 0.8em; color: var(--text-sub); margin-top: 2px; }
+.back-link { font-size: 0.85em; background: rgba(79,140,255,0.15); color: var(--accent); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(79,140,255,0.3); white-space: nowrap; }
+
+.search-bar { padding: 16px 20px; background: #0f1a2e; border-bottom: 1px solid var(--card-border); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+#search { flex: 1 1 200px; background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main); padding: 8px 14px; border-radius: 6px; font-size: 0.9em; outline: none; }
+#search:focus { border-color: var(--accent); }
+.cat-btn { background: none; border: 1px solid var(--card-border); color: var(--text-sub); padding: 5px 12px; border-radius: 20px; cursor: pointer; font-size: 0.8em; white-space: nowrap; }
+.cat-btn:hover { color: var(--text-main); border-color: var(--accent); }
+.cat-btn.active { background: rgba(79,140,255,0.15); color: var(--accent); border-color: var(--accent); }
+
+.main { max-width: 900px; margin: 0 auto; padding: 20px; }
+.results-count { font-size: 0.8em; color: var(--text-sub); margin-bottom: 14px; }
+
+.term-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 16px; margin-bottom: 12px; transition: border-color 0.2s; }
+.term-card:hover { border-color: rgba(79,140,255,0.4); }
+.term-header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.term-name { font-size: 1.15em; font-weight: 700; color: var(--text-main); }
+.term-reading { font-size: 0.8em; color: var(--text-sub); }
+.term-english { font-size: 0.82em; color: var(--accent); }
+.term-category { margin-left: auto; font-size: 0.72em; background: rgba(79,140,255,0.15); color: var(--accent); padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.term-description { color: var(--text-main); font-size: 0.88em; line-height: 1.65; }
+.term-meta { font-size: 0.72em; color: var(--text-sub); margin-top: 8px; display: flex; gap: 12px; }
+.new-badge { background: var(--up); color: white; padding: 1px 6px; border-radius: 3px; font-size: 0.75em; margin-left: 6px; }
+
+.site-footer { background: #0a0f1a; border-top: 1px solid var(--card-border); padding: 12px 20px; font-size: 0.75em; color: var(--text-sub); text-align: center; margin-top: 20px; }
 </style>
 </head>
 <body>
 
-<div class="header">
-  <h1>📖 金融・経済 用語集</h1>
-  <div class="meta">最終更新: 2026-12-03 ｜ 登録用語数: 18語</div>
-  <a href="latest.html" class="back-link">← デイリーダイジェストに戻る</a>
+<header class="site-header">
+  <div>
+    <h1>📖 金融・経済 用語集</h1>
+    <div class="meta">最終更新: 2026-12-07 ｜ 登録用語数: 19</div>
+  </div>
+  <a href="latest.html" class="back-link">← ダイジェストに戻る</a>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="search" placeholder="用語を検索..." oninput="filterTerms()">
+  <button class="cat-btn active" data-cat="all" onclick="setCat(this)">全て</button>
+  <button class="cat-btn" data-cat="金融指標" onclick="setCat(this)">金融指標</button>
+  <button class="cat-btn" data-cat="経済政策" onclick="setCat(this)">経済政策</button>
+  <button class="cat-btn" data-cat="地政学" onclick="setCat(this)">地政学</button>
+  <button class="cat-btn" data-cat="企業・市場" onclick="setCat(this)">企業・市場</button>
+  <button class="cat-btn" data-cat="仮想通貨" onclick="setCat(this)">仮想通貨</button>
 </div>
 
-<div class="controls">
-  <input type="text" class="search-box" id="search" placeholder="用語・よみがな・英語で検索..." oninput="filterTerms()">
-  <div class="cat-filters">
-    <button class="cat-btn active" data-cat="all" onclick="setCat(this)">すべて</button>
-    <button class="cat-btn" data-cat="金融指標" onclick="setCat(this)">金融指標</button>
-    <button class="cat-btn" data-cat="経済政策" onclick="setCat(this)">経済政策</button>
-    <button class="cat-btn" data-cat="地政学" onclick="setCat(this)">地政学</button>
-    <button class="cat-btn" data-cat="企業・市場" onclick="setCat(this)">企業・市場</button>
-    <button class="cat-btn" data-cat="仮想通貨" onclick="setCat(this)">仮想通貨</button>
-  </div>
-</div>
-
-<div class="terms-container" id="terms">
-
-  <div class="term-card" data-category="金融指標" data-reading="あいえすえむさーびすぎょうぴーえむあい">
-    <div class="term-header">
-      <span class="term-name">ISMサービス業PMI</span>
-      <span class="term-reading">あいえすえむさーびすぎょうぴーえむあい</span>
-      <span class="term-english">ISM Services PMI</span>
-      <span class="term-category">金融指標</span>
-    </div>
-    <p class="term-description">米国供給管理協会（ISM）が毎月第3営業日前後に発表するサービス業景況感指数。50が景気拡大・縮小の境目。米国GDPの約80%を占めるサービス業の健全性を示す重要指標。製造業PMIと並んでFRBの政策判断に影響する。2026年12月3日に11月分が発表予定（本日）。</p>
-    <div class="term-meta">初出: 2026-12-03 ｜ 更新: 2026-12-03</div>
-  </div>
+<div class="main">
+  <div class="results-count" id="count">19件の用語</div>
 
   <div class="term-card" data-category="金融指標" data-reading="あいえすえむせいぞうぎょうぴーえむあい">
     <div class="term-header">
@@ -77,8 +82,8 @@ a:hover { text-decoration: underline; }
       <span class="term-english">ISM Manufacturing PMI</span>
       <span class="term-category">金融指標</span>
     </div>
-    <p class="term-description">米国供給管理協会（ISM）が毎月第1営業日に発表する製造業景況感指数。50が景気拡大・縮小の境目で、市場への影響が大きい。2026年10月は55.5%と拡大圏を維持。11月分は12月1日に発表された（結果はデータ確認中）。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-12-03</div>
+    <p class="term-description">米国供給管理協会（ISM）が毎月第1営業日に発表する製造業景況感指数。50が景気拡大・縮小の境目で、市場への影響が大きい。2026年12月1日に11月分が発表（予想48.5前後）。50を下回ると製造業の景気後退を示唆し、FRBの利上げ路線に影響する可能性がある。</p>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="地政学" data-reading="えーぺっくしんせんごうい">
@@ -88,8 +93,8 @@ a:hover { text-decoration: underline; }
       <span class="term-english">APEC Shenzhen Agreement</span>
       <span class="term-category">地政学</span>
     </div>
-    <p class="term-description">2026年11月のAPEC首脳会議（深圳）で成立した米中間の合意。米中間で発動されていた24%の追加関税を2027年1月10日まで停止することで合意した。ただし、米USTRが2026年12月に通商法§301条に基づく新関税（最大40%）を提案し、合意期限前の交渉が難航。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-12-03</div>
+    <p class="term-description">2026年11月のAPEC首脳会議（深圳）で成立した米中間の合意。米中間で発動されていた24%の追加関税を2027年1月10日まで停止することで合意した。ただし技術規制や台湾問題は未解決で、暫定的な緊張緩和に過ぎない。期限切れ後は米の新Section 301関税（最大45%）が発動する可能性があり、G20マイアミ（12/14-15）が焦点。</p>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="経済政策" data-reading="えふおーえむしー">
@@ -99,8 +104,8 @@ a:hover { text-decoration: underline; }
       <span class="term-english">Federal Open Market Committee</span>
       <span class="term-category">経済政策</span>
     </div>
-    <p class="term-description">米国の連邦公開市場委員会。FRB（連邦準備制度理事会）の政策決定機関で、年8回開催される。FF金利（フェデラル・ファンズ金利）の誘導目標を決定する。2026年12月8-9日の会合では+25bpの利上げ（3.75-4.00%→4.00-4.25%）が97%の確率で織り込まれている。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-12-03</div>
+    <p class="term-description">米国の連邦公開市場委員会。FRB（連邦準備制度理事会）の政策決定機関で、年8回開催される。FF金利（フェデラル・ファンズ金利）の誘導目標を決定する。2026年12月9-10日の会合では+25bpの利上げ（3.75-4.00%→4.00-4.25%）がほぼ確実視され、SEP（経済見通し）も注目される。</p>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="地政学" data-reading="おーぺっくぷらす">
@@ -111,7 +116,19 @@ a:hover { text-decoration: underline; }
       <span class="term-category">地政学</span>
     </div>
     <p class="term-description">石油輸出国機構（OPEC）の加盟国にロシアなど非加盟産油国を加えた枠組み。世界の石油生産量の約40%を占める。2026年11月29日の閣僚会合で2027年第1四半期の産量目標を現状維持で合意。ホルムズ封鎖下でサウジ・クウェートの実際の輸出が制約される中、政策変更は困難と判断された。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-11-30</div>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
+  </div>
+
+  <div class="term-card" data-category="金融指標" data-reading="ぎゃくいーるどぎゃくいーるどかーぶ">
+    <div class="term-header">
+      <span class="term-name">逆イールド（逆イールドカーブ）</span>
+      <span class="term-reading">ぎゃくいーるど</span>
+      <span class="term-english">Inverted Yield Curve</span>
+      <span class="term-category">金融指標</span>
+      <span class="new-badge">NEW</span>
+    </div>
+    <p class="term-description">通常は長期金利＞短期金利だが、これが逆転した状態。米国では2年債金利＞10年債金利の逆転が景気後退の予兆指標として知られる。2026年12月4日時点で米10年債5.01%・2年債4.79%と逆イールド解消の兆しも見えるが、依然高金利環境継続。FOMCの追加利上げが2年債を押し上げ再逆転する可能性も。</p>
+    <div class="term-meta"><span>初出: 2026-12-07</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="金融指標" data-reading="こあぴーしーいー">
@@ -122,7 +139,7 @@ a:hover { text-decoration: underline; }
       <span class="term-category">金融指標</span>
     </div>
     <p class="term-description">米国の個人消費支出から食料とエネルギーを除いた物価指標。FRBが金融政策の判断に最も重視するインフレ指標で、2026年10月は前年比+3.3%となり、FRBの目標値2%を大幅に上回っている。12月のFOMCで+25bpの利上げが確定的となった主因。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-12-03</div>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="地政学" data-reading="こっぷきこうへんどうわくぐみじょうやくていやくこくかいぎ">
@@ -132,8 +149,8 @@ a:hover { text-decoration: underline; }
       <span class="term-english">Conference of the Parties (UNFCCC)</span>
       <span class="term-category">地政学</span>
     </div>
-    <p class="term-description">国連気候変動枠組み条約（UNFCCC）の締約国会議。毎年開催され、地球温暖化対策の国際的な目標・ルールを交渉する。2026年はCOP31が開催されたが、化石燃料廃止に関する文言を巡って先進国・産油国・途上国間の対立が深まり、実質的な合意が崩壊した。</p>
-    <div class="term-meta">初出: 2026-11-30 ｜ 更新: 2026-11-30</div>
+    <p class="term-description">国連気候変動枠組み条約（UNFCCC）の締約国会議。毎年開催され、地球温暖化対策の国際的な目標・ルールを交渉する。2026年はCOP31が開催されたが、化石燃料廃止に関する文言を巡って先進国・産油国・途上国間の対立が深まり、実質的な合意が崩壊した。パリ協定の目標達成に向けた取り組みが後退するリスクがある。</p>
+    <div class="term-meta"><span>初出: 2026-11-30</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="金融指標" data-reading="じょるつ">
@@ -143,19 +160,20 @@ a:hover { text-decoration: underline; }
       <span class="term-english">Job Openings and Labor Turnover Survey</span>
       <span class="term-category">金融指標</span>
     </div>
-    <p class="term-description">米国労働省が毎月発表する求人・労働移動調査。求人件数・採用数・自発的離職数（Quits）等を集計する。FRBが労働市場の「過熱度」を判断する際に重視する指標の一つ。2026年12月1日に10月分が発表された。求人件数が高止まりすれば更なる利上げを示唆。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-11-30</div>
+    <p class="term-description">米国労働省が毎月発表する求人・労働移動調査。求人件数・採用数・自発的離職数（Quits）等を集計する。FRBが労働市場の「過熱度」を判断する際に重視する指標の一つ。12月1日に10月分が発表済み。求人件数の水準は利上げ継続の判断材料となる。</p>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
   </div>
 
-  <div class="term-card" data-category="地政学" data-reading="つうしょうほうだいさんびゃくいちじょう">
+  <div class="term-card" data-category="経済政策" data-reading="せくしょんさんびゃくいちつうしょうほうさんびゃくいちじょう">
     <div class="term-header">
-      <span class="term-name">通商法第301条</span>
-      <span class="term-reading">つうしょうほうだいさんびゃくいちじょう</span>
+      <span class="term-name">Section 301（通商法301条）</span>
+      <span class="term-reading">せくしょんさんびゃくいち</span>
       <span class="term-english">Section 301 of the Trade Act of 1974</span>
-      <span class="term-category">地政学</span>
+      <span class="term-category">経済政策</span>
+      <span class="new-badge">NEW</span>
     </div>
-    <p class="term-description">米国の通商法1974年制定の条項。外国の不公正な貿易慣行・政策（知的財産侵害・市場参入障壁・補助金等）に対し、USTR（米国通商代表部）が調査し、関税や貿易制限措置を発動できる根拠法。2026年2月の最高裁判決でIEEPA（大統領緊急経済権限法）の関税権限が否定されたため、米中関税の法的根拠として再注目されている。</p>
-    <div class="term-meta">初出: 2026-12-03 ｜ 更新: 2026-12-03</div>
+    <p class="term-description">米国の通商法301条。外国の不公正な貿易慣行に対して米国が一方的に制裁関税を課せる法的根拠。2026年2月に最高裁がIEEPA（国際緊急経済権限法）に基づく関税を違憲と判断した後、トランプ政権はこのSection 301を使って中国・EU等14か国に最大45%の新関税を提案。2027年初旬の施行が見込まれる。</p>
+    <div class="term-meta"><span>初出: 2026-12-07</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="金融指標" data-reading="とうきょうとくぶしーぴーあい">
@@ -166,62 +184,41 @@ a:hover { text-decoration: underline; }
       <span class="term-category">金融指標</span>
     </div>
     <p class="term-description">東京都区部の消費者物価指数。全国CPIの先行指標として重要で、毎月最終金曜日（または月末営業日）に発表される。2026年11月は生鮮食品除くコアが前年比+2.9%（前月+2.6%から上昇）。エネルギー補助終了でガス代+13.7%、電気代+9.5%が主因。日銀の政策判断に直接影響する。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-12-03</div>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="企業・市場" data-reading="とぴっくすとうしょうかぶかしすう">
     <div class="term-header">
       <span class="term-name">TOPIX（東証株価指数）</span>
-      <span class="term-reading">とぴっくす</span>
+      <span class="term-reading">とぴっくすとうしょうかぶかしすう</span>
       <span class="term-english">Tokyo Stock Price Index (TOPIX)</span>
       <span class="term-category">企業・市場</span>
     </div>
     <p class="term-description">東京証券取引所プライム市場に上場する国内全銘柄の時価総額加重平均指数。日経平均（225銘柄）より市場全体を広く反映する指標として重視される。日経平均が特定の大型株に引っ張られやすいのに対し、TOPIXは中小型株の動向も含む。日銀が上場投資信託（ETF）購入の目標指数として長く利用してきた。</p>
-    <div class="term-meta">初出: 2026-11-30 ｜ 更新: 2026-11-30</div>
+    <div class="term-meta"><span>初出: 2026-11-30</span><span>更新: 2026-12-07</span></div>
   </div>
 
-  <div class="term-card" data-category="地政学" data-reading="にちぎんせいさくきんり">
+  <div class="term-card" data-category="経済政策" data-reading="にちぎんせいさくきんり">
     <div class="term-header">
       <span class="term-name">日銀政策金利</span>
       <span class="term-reading">にちぎんせいさくきんり</span>
       <span class="term-english">BOJ Policy Rate</span>
       <span class="term-category">経済政策</span>
     </div>
-    <p class="term-description">日本銀行が設定する無担保コール翌日物金利の誘導目標。超低金利政策からの正常化が進み、2026年9月に1.25%まで引き上げ済み。2026年12月17-18日の政策決定会合では1.50%への利上げが80%台後半の確率で予想されている。東京CPI+2.9%と植田総裁発言がこの観測を支持。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-12-03</div>
+    <p class="term-description">日本銀行が設定する無担保コール翌日物金利の誘導目標。超低金利政策からの正常化が進み、2026年9月に1.25%まで引き上げ済み。2026年12月17-18日の政策決定会合では1.50%への利上げがほぼ確実（Kyodo 12/7報道）。実現すれば1995年以来最高水準、今年3回目の利上げ。</p>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="金融指標" data-reading="ひのうぎょうぶもんこようしゃすう">
     <div class="term-header">
-      <span class="term-name">非農業部門雇用者数</span>
+      <span class="term-name">非農業部門雇用者数（NFP）</span>
       <span class="term-reading">ひのうぎょうぶもんこようしゃすう</span>
       <span class="term-english">Non-Farm Payrolls (NFP)</span>
       <span class="term-category">金融指標</span>
+      <span class="new-badge">NEW</span>
     </div>
-    <p class="term-description">米国労働省が毎月第1金曜日に発表する雇用統計の中核指標。農業・家事サービスを除く全産業の雇用者数変化を示す。FRBの金融政策判断に直結する最重要指標のひとつで、市場への影響が極めて大きい。2026年12月4日に11月分が発表予定。強い数字は利上げ継続を示唆し、ドル高・株安要因となりやすい。</p>
-    <div class="term-meta">初出: 2026-12-03 ｜ 更新: 2026-12-03</div>
-  </div>
-
-  <div class="term-card" data-category="地政学" data-reading="ふーしは">
-    <div class="term-header">
-      <span class="term-name">フーシ派</span>
-      <span class="term-reading">ふーしは</span>
-      <span class="term-english">Houthi Movement (Ansar Allah)</span>
-      <span class="term-category">地政学</span>
-    </div>
-    <p class="term-description">イエメンを拠点とするイスラム教シーア派系の武装組織。イランが支援するとされる。2026年12月現在、サウジアラビア国内のイエメン政府軍部隊を攻撃し60名以上を死傷させるなど攻撃が激化。ホルムズ海峡封鎖継続により原油価格が$96台に急騰。イラン戦争停戦後も活動を継続中。</p>
-    <div class="term-meta">初出: 2026-11-30 ｜ 更新: 2026-12-03</div>
-  </div>
-
-  <div class="term-card" data-category="経済政策" data-reading="ふぇでらるふぁんずきんり">
-    <div class="term-header">
-      <span class="term-name">フェデラル・ファンズ金利（FF金利）</span>
-      <span class="term-reading">ふぇでらるふぁんずきんり</span>
-      <span class="term-english">Federal Funds Rate</span>
-      <span class="term-category">経済政策</span>
-    </div>
-    <p class="term-description">米国の金融機関が互いに短期資金を融通する際の金利で、FRBが金融政策の操作目標として設定する。現在3.75-4.00%。2026年12月8-9日のFOMCで4.00-4.25%への引き上げが確定的。住宅ローンや企業融資など広範な金利に影響し、ドル相場・株価・債券価格を左右する。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-12-03</div>
+    <p class="term-description">米国労働省が毎月第1金曜日に発表する雇用統計の主要指標。農業・政府（一部）・非営利組織を除いた民間雇用の純増減数。FRBの金融政策判断に最も影響する経済指標のひとつ。2026年11月分（12/4発表）は-6,000人と予想+86,000人を大幅下回り、暗号資産・株式市場に大きなショックを与えた。</p>
+    <div class="term-meta"><span>初出: 2026-12-07</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="地政学" data-reading="はいぶりっどせん">
@@ -232,18 +229,7 @@ a:hover { text-decoration: underline; }
       <span class="term-category">地政学</span>
     </div>
     <p class="term-description">軍事力と非軍事手段（サイバー攻撃・情報戦・経済的強制・破壊工作等）を組み合わせた戦争形態。ロシアが欧州で展開するサボタージュ活動（爆発・放火・インフラ攻撃）が典型例。ISSの報告では2022年以降欧州で497件のハイブリッド戦行為が記録され、2026年に入り急増している。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-11-30</div>
-  </div>
-
-  <div class="term-card" data-category="地政学" data-reading="ほるむずかいきょうふうさ">
-    <div class="term-header">
-      <span class="term-name">ホルムズ海峡封鎖</span>
-      <span class="term-reading">ほるむずかいきょうふうさ</span>
-      <span class="term-english">Strait of Hormuz Blockade</span>
-      <span class="term-category">地政学</span>
-    </div>
-    <p class="term-description">イランとオマーンの間にある幅最小21海里の海峡。世界の石油輸送の約20%が通過する戦略的要衝。2026年春からイランが事実上の封鎖を継続（Day274以降）し、タンカーへの機雷攻撃等により流量は平時比54%に低下。フーシ派の攻撃激化でBrent原油は$96台に急騰。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-12-03</div>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
   </div>
 
   <div class="term-card" data-category="金融指標" data-reading="びっくすきょうふしすう">
@@ -253,41 +239,79 @@ a:hover { text-decoration: underline; }
       <span class="term-english">VIX (CBOE Volatility Index)</span>
       <span class="term-category">金融指標</span>
     </div>
-    <p class="term-description">シカゴオプション取引所（CBOE）が算出するS&P500オプションの予想変動率指数。投資家の不安心理を表す「恐怖指数」とも呼ばれる。通常10-20が「平穏」、20-30が「警戒」、30以上が「恐慌」水準。12月の重要イベント（雇用統計・FOMC・日銀会合）を前に再上昇に注意。</p>
-    <div class="term-meta">初出: 2026-11-28 ｜ 更新: 2026-11-30</div>
+    <p class="term-description">シカゴオプション取引所（CBOE）が算出するS&P500オプションの予想変動率指数。投資家の不安心理を表す「恐怖指数」とも呼ばれる。通常10-20が「平穏」、20-30が「警戒」、30以上が「恐慌」水準。2026年12月4日は21.67（週間-8.99%）。金曜の急落時に17.39%急騰した後、やや落ち着きを取り戻した。</p>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
+  </div>
+
+  <div class="term-card" data-category="経済政策" data-reading="ふぇでらるふぁんずきんり">
+    <div class="term-header">
+      <span class="term-name">フェデラル・ファンズ金利（FF金利）</span>
+      <span class="term-reading">ふぇでらるふぁんずきんり</span>
+      <span class="term-english">Federal Funds Rate</span>
+      <span class="term-category">経済政策</span>
+    </div>
+    <p class="term-description">米国の金融機関が互いに短期資金を融通する際の金利で、FRBが金融政策の操作目標として設定する。現在3.75-4.00%（2026年10月28日に据え置き）。2026年12月9-10日のFOMCで4.00-4.25%への引き上げがほぼ確実視。住宅ローンや企業融資など広範な金利に影響し、ドル相場・株価・債券価格を左右する。</p>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
+  </div>
+
+  <div class="term-card" data-category="地政学" data-reading="ふーしは">
+    <div class="term-header">
+      <span class="term-name">フーシ派</span>
+      <span class="term-reading">ふーしは</span>
+      <span class="term-english">Houthi Movement (Ansar Allah)</span>
+      <span class="term-category">地政学</span>
+    </div>
+    <p class="term-description">イエメンを拠点とするイスラム教シーア派系の武装組織。イランが支援するとされる。2023年以降、紅海・アデン湾を航行する商船を攻撃し国際物流を混乱させた。2026年現在はサウジアラビアの重要インフラ（石油施設・発電所等）をミサイル・ドローンで攻撃しており、パキスタンがサウジへの防衛支援派遣を表明。</p>
+    <div class="term-meta"><span>初出: 2026-11-30</span><span>更新: 2026-12-07</span></div>
+  </div>
+
+  <div class="term-card" data-category="地政学" data-reading="ほるむずかいきょうふうさ">
+    <div class="term-header">
+      <span class="term-name">ホルムズ海峡封鎖</span>
+      <span class="term-reading">ほるむずかいきょうふうさ</span>
+      <span class="term-english">Strait of Hormuz Blockade</span>
+      <span class="term-category">地政学</span>
+    </div>
+    <p class="term-description">イランとオマーンの間にある幅最小21海里の海峡。世界の石油輸送の約20%が通過する戦略的要衝。2026年春からイランが事実上の封鎖を継続し、商業船の通過が実質ゼロ近く（12月初旬は3隻/日 vs 平時85隻/日）に低下。米軍との交戦が続き、原油価格が$90台に高止まり。</p>
+    <div class="term-meta"><span>初出: 2026-11-28</span><span>更新: 2026-12-07</span></div>
+  </div>
+
+  <div class="term-card" data-category="仮想通貨" data-reading="りょうしこんぴゅーた">
+    <div class="term-header">
+      <span class="term-name">量子コンピュータ（QC）</span>
+      <span class="term-reading">りょうしこんぴゅーた</span>
+      <span class="term-english">Quantum Computer</span>
+      <span class="term-category">仮想通貨</span>
+      <span class="new-badge">NEW</span>
+    </div>
+    <p class="term-description">量子力学的現象（重ね合わせ・量子もつれ）を利用した次世代コンピュータ。従来の暗号（RSAやECDSA）を短時間で解読できる可能性があり、ビットコインの署名技術への脅威として注目される。2026年12月にNSA（米国家安全保障局）が量子コンピュータによる暗号解読リスクを警告し、BTCが1日で-13%超の急落を引き起こした。</p>
+    <div class="term-meta"><span>初出: 2026-12-07</span><span>更新: 2026-12-07</span></div>
   </div>
 
 </div>
 
-<div id="no-results" class="no-results" style="display:none;">
-  一致する用語が見つかりませんでした。
-</div>
-
-<div class="footer">
-  本用語集は情報提供を目的としたものです。投資判断の根拠として使用しないでください。<br>
-  <a href="latest.html">← デイリーダイジェストに戻る</a>
-</div>
+<footer class="site-footer">
+  本用語集は情報提供のみを目的として作成されており、投資勧誘・助言ではありません。
+</footer>
 
 <script>
-let currentCat = 'all';
-function setCat(el) {
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  currentCat = el.dataset.cat;
-  filterTerms();
-}
 function filterTerms() {
   const q = document.getElementById('search').value.toLowerCase();
-  const cards = document.querySelectorAll('.term-card');
-  let visible = 0;
-  cards.forEach(card => {
+  const activeCat = document.querySelector('.cat-btn.active').dataset.cat;
+  let count = 0;
+  document.querySelectorAll('.term-card').forEach(card => {
     const matchQ = !q || card.textContent.toLowerCase().includes(q);
-    const matchC = currentCat === 'all' || card.dataset.category === currentCat;
+    const matchC = activeCat === 'all' || card.dataset.category === activeCat;
     const show = matchQ && matchC;
     card.style.display = show ? '' : 'none';
-    if (show) visible++;
+    if (show) count++;
   });
-  document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+  document.getElementById('count').textContent = count + '件の用語';
+}
+function setCat(btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterTerms();
 }
 </script>
 </body>
