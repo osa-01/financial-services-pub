@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情勢・市場デイリーダイジェスト</title>
+<style>
+:root {
+  --bg: #0f1420;
+  --card-bg: #1a2032;
+  --card-border: #2a3348;
+  --text-main: #e8ecf4;
+  --text-sub: #9aa5b8;
+  --accent: #4f8cff;
+  --up: #ef5350;
+  --down: #26a69a;
+  --warn: #f4b942;
+  --important: #ff6b6b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', sans-serif; font-size: 14px; line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.header { background: #0a0e1a; border-bottom: 1px solid var(--card-border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.header-title { font-size: 1.1em; font-weight: bold; color: var(--text-main); }
+.header-meta { font-size: 0.8em; color: var(--text-sub); }
+.header-glossary { font-size: 0.85em; }
+
+/* Summary Banner */
+.summary-banner { background: #12192e; border: 1px solid #2d3f6e; border-left: 4px solid var(--accent); margin: 12px 16px; padding: 12px; border-radius: 6px; }
+.summary-banner h3 { font-size: 0.85em; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.05em; }
+.summary-banner ul { list-style: none; }
+.summary-banner li { padding: 3px 0; font-size: 0.9em; }
+.summary-banner li::before { content: '⚡ '; }
+
+/* Tabs */
+.tab-nav { display: flex; overflow-x: auto; background: #0a0e1a; border-bottom: 1px solid var(--card-border); padding: 0 16px; gap: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn { padding: 10px 14px; font-size: 0.82em; cursor: pointer; border: none; background: transparent; color: var(--text-sub); white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; }
+.tab-btn:hover { color: var(--text-main); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: bold; }
+
+/* Tab content */
+.tab-content { display: none; padding: 16px; max-width: 1200px; margin: 0 auto; }
+.tab-content.active { display: block; }
+
+/* Number tiles grid */
+.tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.tile { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; }
+.tile-name { font-size: 0.75em; color: var(--text-sub); margin-bottom: 4px; }
+.tile-value { font-size: 1.3em; font-weight: bold; }
+.tile-change { font-size: 0.8em; margin-top: 2px; }
+.tile-date { font-size: 0.7em; color: var(--text-sub); margin-top: 4px; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.neutral { color: var(--text-sub); }
+
+/* Important badge */
+.badge-important { background: var(--important); color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-right: 6px; vertical-align: middle; }
+
+/* News list */
+.news-list { list-style: none; }
+.news-list li { padding: 6px 0; border-bottom: 1px solid rgba(42,51,72,0.5); font-size: 0.88em; }
+.news-list li:last-child { border-bottom: none; }
+.news-source { font-size: 0.75em; color: var(--text-sub); margin-left: 6px; }
+
+/* Weekly trend */
+.weekly-trend { background: rgba(79,140,255,0.08); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 16px; font-size: 0.85em; color: var(--text-sub); }
+.weekly-trend strong { color: var(--text-main); }
+
+/* Section heading */
+.section-heading { font-size: 0.8em; font-weight: bold; color: var(--accent); letter-spacing: 0.08em; margin: 16px 0 8px; text-transform: uppercase; }
+
+/* Calendar */
+.calendar-section { max-width: 1200px; margin: 0 auto; padding: 16px; border-top: 1px solid var(--card-border); margin-top: 16px; }
+.calendar-section h2 { font-size: 0.95em; color: var(--accent); margin-bottom: 12px; }
+.cal-item { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(42,51,72,0.4); font-size: 0.85em; }
+.cal-item:last-child { border-bottom: none; }
+.cal-day { min-width: 60px; font-weight: bold; color: var(--warn); font-size: 0.8em; }
+.cal-time { min-width: 55px; color: var(--text-sub); font-size: 0.8em; }
+.cal-desc { flex: 1; color: var(--text-main); }
+.cal-forecast { color: var(--text-sub); font-size: 0.8em; margin-left: 6px; }
+.important-event { color: var(--important); }
+
+/* Footer */
+.footer { text-align: center; padding: 16px; font-size: 0.75em; color: var(--text-sub); border-top: 1px solid var(--card-border); margin-top: 24px; }
+
+/* Watchlist empty */
+.watchlist-empty { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 24px; text-align: center; color: var(--text-sub); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">📊 情勢・市場デイリーダイジェスト</div>
+    <div class="header-meta">生成日時: 2026-12-14（月）JST ｜ データ基準: 12/11-12/12終値</div>
+  </div>
+  <a class="header-glossary" href="glossary.html">📖 用語集</a>
+</div>
+
+<div class="summary-banner">
+  <h3>🔴 本日の最重要ニュース</h3>
+  <ul>
+    <li><strong>G20マイアミ開幕（本日〜12/15）</strong>：Trump-Xi晩餐会（明日）で米中貿易停戦延長を正式化へ。トランプが延長を事前確認（12/10）</li>
+    <li><strong>日銀12/17-18会合</strong>：1.25%→1.50%利上げがほぼ確実。植田総裁が「実質事前通知」。31年ぶり高水準</li>
+    <li><strong>原油急落続く</strong>：Brent $84.77（先週-6%）。イラン地政学リスク緩和期待。日経57,564（月初来-7%）低迷</li>
+  </ul>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('world')">🌍 世界情勢</button>
+  <button class="tab-btn" onclick="showTab('japan')">🇯🇵 日本情勢</button>
+  <button class="tab-btn" onclick="showTab('jp-stocks')">📈 株式（日本）</button>
+  <button class="tab-btn" onclick="showTab('us-stocks')">🇺🇸 株式（米国）</button>
+  <button class="tab-btn" onclick="showTab('fx-rates')">💱 為替・金利</button>
+  <button class="tab-btn" onclick="showTab('commodities')">🛢️ 商品</button>
+  <button class="tab-btn" onclick="showTab('crypto')">₿ 仮想通貨</button>
+  <button class="tab-btn" onclick="showTab('watchlist')">👁 ウォッチリスト</button>
+</div>
+
+<!-- Tab 1: 世界情勢 -->
+<div id="world" class="tab-content active">
+  <ul class="news-list">
+    <li><span class="badge-important">重要</span><strong>G20マイアミ開幕（12/14-15）</strong>：Trump主催のG20が本日開幕。Trump-Xi晩餐会は12/15（明日）に予定。米中貿易停戦（2027年1/10期限）の延長が最大焦点</li>
+    <li><span class="badge-important">重要</span><strong>米中貿易停戦延長確認</strong>：Trumpが12/10に「停戦を延長する」と明言。期間未定。正式条件はG20晩餐後に発表見込み。Section 301新関税（最大45%）の発動を回避</li>
+    <li>Trumpがベトナムとの貿易協定をG20で署名予定（大統領府発表）<span class="news-source">— The Hill, 12/13</span></li>
+    <li>Putinはビデオ会議（Zoom）でG20に参加。ウクライナのゼレンスキーは非G20メンバーのため不招待<span class="news-source">— Korea Times, 12/13</span></li>
+    <li>G20議題：貿易・規制緩和、エネルギー安全保障、AI・技術イノベーションの3本柱<span class="news-source">— Euronews, 12/13</span></li>
+    <li>Lutnick商務長官が議会証言（本日予定）：Nvidiaチップ輸出規制の在り方について<span class="news-source">— 週間先行きプレビュー</span></li>
+    <li>ホルムズ海峡：イランによる長期封鎖継続（イラン石油輸出ほぼゼロ）。米国の経済圧力下でイラン財政は逼迫<span class="news-source">— Argus Media</span></li>
+    <li>米中間の米貿易交渉：前回の2カ月延長合意（9月）に続き、今回は最長1年延長との観測。希少資源・AIチップ輸出規制停止が主な取引条件<span class="news-source">— Al Jazeera, 12/10</span></li>
+    <li>欧州：BOE12/17（木）に+25bp利上げ（4.0%へ）が予想される<span class="news-source">— Seeking Alpha</span></li>
+    <li>India-US、Canada-US貿易交渉もG20の場で継続。大型合意の公式発表は期待薄<span class="news-source">— Global News</span></li>
+  </ul>
+  <div class="weekly-trend">
+    <strong>週次トレンド（12/8-14）</strong>：G20マイアミが今週最大のイベント。米中貿易停戦の延長確認は市場への追い風。ただし地政学リスク（ホルムズ封鎖継続・ロシア=ウクライナ）は変化なし。ベトナム協定など周辺合意も注目。
+  </div>
+</div>
+
+<!-- Tab 2: 日本情勢 -->
+<div id="japan" class="tab-content">
+  <ul class="news-list">
+    <li><span class="badge-important">重要</span><strong>日銀12/17-18政策決定会合</strong>：政策金利を1.25%→1.50%（+25bp）に引き上げる見通し。Reuters調査で過半数のエコノミストが予想。植田総裁発言が「事実上の事前通知」と受け止められた</li>
+    <li><span class="badge-important">重要</span><strong>利上げの根拠</strong>：コアインフレ（生鮮食品除くCPI）が2.0%に到達し日銀目標を達成。2024-2026年の3年連続賃上げ継続が新たな賃金規範を形成</li>
+    <li>1.50%は1995年以来31年ぶりの高水準。2026年3回目の利上げは37年ぶり<span class="news-source">— Trading Economics, 12/11</span></li>
+    <li>BOJは2027年春季労使交渉（ベア2.0%維持期待）を見越し、来年の追加利上げパスも示唆する見込み。ロイター調査：2027年3月末までに1.75%予想が多数<span class="news-source">— Reuters, 12/11</span></li>
+    <li>財務省：ドル円161円台で介入警戒ライン接近。日銀利上げがない場合は介入発動の可能性<span class="news-source">— FXStreet, 12/11</span></li>
+    <li>日本Q3 GDP（2次速報）：年率-0.8%（初速報-0.1%から大幅下方修正）<span class="news-source">— 12/8</span></li>
+    <li>東京都区部CPI11月（前回）：コア前年比+2.9%（前月+2.6%から上昇）→全国CPI先行指標として利上げを後押し<span class="news-source">— 11/27</span></li>
+    <li>日本経常収支：黒字維持で円の下支え要因継続</li>
+  </ul>
+  <div class="weekly-trend">
+    <strong>週次トレンド（12/8-14）</strong>：日銀12/18決定が今週の円相場・JGB利回りを大きく動かす。1.50%利上げと2027年追加利上げパスがどう示されるかが焦点。GDP下方修正にもかかわらず判断維持との観測が強い。
+  </div>
+</div>
+
+<!-- Tab 3: 株式（日本） -->
+<div id="jp-stocks" class="tab-content">
+  <div class="tiles-grid">
+    <div class="tile">
+      <div class="tile-name">日経平均</div>
+      <div class="tile-value neutral">57,564</div>
+      <div class="tile-change up">▼ -2,249 (-3.76%)</div>
+      <div class="tile-date">12/11終値</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">TOPIX</div>
+      <div class="tile-value neutral">3,892.88</div>
+      <div class="tile-change neutral">12/7比</div>
+      <div class="tile-date">12/7終値</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">月初来騰落</div>
+      <div class="tile-value up">▼ 約-7%</div>
+      <div class="tile-change neutral">12/1比</div>
+      <div class="tile-date">12/14時点</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">週間騰落</div>
+      <div class="tile-value up">▼ -2,380円</div>
+      <div class="tile-change neutral">12/7-11</div>
+      <div class="tile-date">先週終値比</div>
+    </div>
+  </div>
+  <ul class="news-list">
+    <li><span class="badge-important">重要</span><strong>日経57,564（-3.76%）</strong>：先週金曜の急落。FOMC後タカ派発言（Warsh議長）と米AI・半導体株の急落が波及。5万7千円台で推移<span class="news-source">— 12/11</span></li>
+    <li>月初（12/1）からの下落率は約7%。AI株バブル懸念とFOMCタカ派が主因<span class="news-source">— Nikkei</span></li>
+    <li>Broadcom Q4決算（12/12発表）：AIセグメント売上$22.3B（+245%）、FY2027予測$125B → 東京エレクトロン・レーザーテック等の国内半導体関連株の反発期待<span class="news-source">— Broadcom IR</span></li>
+    <li>BOJ12/18利上げ確実視：金融株（メガバンク3行等）に追い風。利ザヤ拡大期待<span class="news-source">— 市場関係者</span></li>
+    <li>エヌビディアCEO（黄仁勲）の訪日報道は先週未確認のまま。AI関連株の値動きに引き続き影響<span class="news-source">— 11/28報道</span></li>
+    <li>東証プライム：売買代金は4兆円前後で推移。外国人投資家は継続売り越し観測</li>
+    <li>円安一服（BOJ利上げ観測）が輸出関連株に逆風。自動車・機械セクターが重し</li>
+  </ul>
+  <div class="weekly-trend">
+    <strong>週次トレンド（12/8-14）</strong>：日経は2週続落、57,000円台。BOJ12/18決定まで不安定な展開が続く見通し。利上げが確定すれば金融株物色・輸出株売りの二極化が進む可能性。
+  </div>
+</div>
+
+<!-- Tab 4: 株式（米国） -->
+<div id="us-stocks" class="tab-content">
+  <div class="tiles-grid">
+    <div class="tile">
+      <div class="tile-name">S&amp;P 500</div>
+      <div class="tile-value neutral">7,066.17</div>
+      <div class="tile-change down">▲ +0.28%</div>
+      <div class="tile-date">12/11終値</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">Nasdaq総合</div>
+      <div class="tile-value neutral">23,587.96</div>
+      <div class="tile-change down">▲ +1.09%</div>
+      <div class="tile-date">12/11終値</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">Dow Jones</div>
+      <div class="tile-value neutral">48,993.88</div>
+      <div class="tile-change up">▼ -0.31%</div>
+      <div class="tile-date">12/11終値</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">週間騰落S&amp;P</div>
+      <div class="tile-value up">▼ -3.16%</div>
+      <div class="tile-change neutral">12/7-11</div>
+      <div class="tile-date">先週</div>
+    </div>
+  </div>
+  <ul class="news-list">
+    <li><span class="badge-important">重要</span><strong>2週続落、2026年2番目の悪週</strong>：S&P500週間-3.16%、Dow-3.48%、Nasdaq-2.48%。FOMC後タカ派＋AI株の急落が主因<span class="news-source">— La Nacion, 12/11</span></li>
+    <li><span class="badge-important">重要</span><strong>FOMC（12/9）：+25bp→4.00-4.25%（全会一致）</strong>。ドットプロットで2027年さらに2回の利上げ（中央値4.6%）。Warsh議長のタカ派発言でNasdaqが一時急落<span class="news-source">— FRB, 12/9</span></li>
+    <li>Broadcom（AVGO）決算サプライズ：AIセグメント+245%、FY2027 $125B見通し。S&P500指数全体に好材料<span class="news-source">— Broadcom, 12/12</span></li>
+    <li>NVIDIA（NVDA）：先週Lutnick証言を控えたAI輸出規制懸念で下落。今週の議会証言結果次第で反発可能性<span class="news-source">— 市場</span></li>
+    <li>米11月CPI：3.7% YoY（予想通り）、コア2.9%。ガソリン-8.6%で月次-0.1%。FRBのタカ派路線継続を裏付け<span class="news-source">— BLS, 12/10</span></li>
+    <li>米11月NFP：-6,000人（予想+86,000人を大幅下振れ）。失業率4.0%<span class="news-source">— BLS, 12/5</span></li>
+    <li>米政府閉鎖回避：暫定予算で3月19日まで延長（12/9下院可決・Trump署名）<span class="news-source">— Congress</span></li>
+    <li>今週の注目：PPI（12/15）、小売売上高（12/18）、フラッシュPMI（12/18）</li>
+  </ul>
+  <div class="weekly-trend">
+    <strong>週次トレンド（12/8-14）</strong>：FOMCタカ派で株安継続リスク。今週はG20・各国中銀決定（BOE+BOJ）が相場を動かす主要イベント。米中貿易停戦延長確認が反転のきっかけになるか注目。
+  </div>
+</div>
+
+<!-- Tab 5: 為替・金利 -->
+<div id="fx-rates" class="tab-content">
+  <div class="section-heading">為替レート</div>
+  <div class="tiles-grid">
+    <div class="tile">
+      <div class="tile-name">USD/JPY</div>
+      <div class="tile-value neutral">161.35</div>
+      <div class="tile-change neutral">BOJ警戒圏</div>
+      <div class="tile-date">12/11</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">EUR/USD</div>
+      <div class="tile-value neutral">--</div>
+      <div class="tile-change neutral">データ取得待ち</div>
+      <div class="tile-date">--</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">EUR/JPY</div>
+      <div class="tile-value neutral">--</div>
+      <div class="tile-change neutral">--</div>
+      <div class="tile-date">--</div>
+    </div>
+  </div>
+  <div class="section-heading">金利・国債利回り</div>
+  <div class="tiles-grid">
+    <div class="tile">
+      <div class="tile-name">FF金利</div>
+      <div class="tile-value up">4.00-4.25%</div>
+      <div class="tile-change neutral">+25bp（12/9）</div>
+      <div class="tile-date">FOMC決定</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">米10年債</div>
+      <div class="tile-value up">4.88%</div>
+      <div class="tile-change down">▼ 前週比低下</div>
+      <div class="tile-date">12/11</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">米2年債</div>
+      <div class="tile-value neutral">4.81%</div>
+      <div class="tile-change neutral">正イールド</div>
+      <div class="tile-date">12/7</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">日銀政策金利</div>
+      <div class="tile-value down">1.25%</div>
+      <div class="tile-change neutral">→1.50%（12/18）</div>
+      <div class="tile-date">現在</div>
+    </div>
+  </div>
+  <ul class="news-list">
+    <li><span class="badge-important">重要</span><strong>BOJ12/18利上げ観測でドル円に下押し圧力</strong>：161円台での推移。財務省は160-162円付近を介入警戒ライン視<span class="news-source">— FXStreet, 12/11</span></li>
+    <li>米10年債4.88%：FOMC後の一時5%超えから低下。コアCPI2.9%確認でインフレ鈍化期待<span class="news-source">— 12/11</span></li>
+    <li>米2年-10年スプレッド：+7bp（正イールド復活）。逆イールド解消で景気後退シグナル弱まる<span class="news-source">— 12/7</span></li>
+    <li>FOMC（12/9）：4.00-4.25%に全会一致で利上げ。ドットプロット：2027年中央値4.60%（追加2回）<span class="news-source">— FRB</span></li>
+    <li>BOE12/17：+25bp（4.0%へ）が予想。英国CPIの高止まりを背景に利上げ継続<span class="news-source">— Seeking Alpha</span></li>
+    <li>日本10年国債利回り：約1.0%付近。日銀利上げ確定後に上昇圧力が増す可能性</li>
+  </ul>
+  <div class="weekly-trend">
+    <strong>週次トレンド（12/8-14）</strong>：BOJ（12/18）とBOE（12/17）の利上げダブルパンチが今週の金利市場を動かす主要イベント。円相場は日銀利上げ確定で160円方向への動きが予想される。米10年債はFOMCタカ派の重しで5%前後での推移継続。
+  </div>
+</div>
+
+<!-- Tab 6: 商品 -->
+<div id="commodities" class="tab-content">
+  <div class="tiles-grid">
+    <div class="tile">
+      <div class="tile-name">Brent原油</div>
+      <div class="tile-value down">$84.77</div>
+      <div class="tile-change up">▼ -6.0%（週間）</div>
+      <div class="tile-date">12/11</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">WTI原油</div>
+      <div class="tile-value down">$77.00</div>
+      <div class="tile-change up">▼ -7%（週間）</div>
+      <div class="tile-date">12/11</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">Gold（XAU/USD）</div>
+      <div class="tile-value neutral">$3,652</div>
+      <div class="tile-change up">▼ -1.91%</div>
+      <div class="tile-date">12/11</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">Silver（XAG）</div>
+      <div class="tile-value neutral">--</div>
+      <div class="tile-change neutral">--</div>
+      <div class="tile-date">--</div>
+    </div>
+  </div>
+  <ul class="news-list">
+    <li><span class="badge-important">重要</span><strong>原油急落（Brent -6%、WTI -7%）</strong>：米下院のイラン軍事制限決議＋Eisenkot政権（イスラエル）の交代で地政学緊張緩和期待。2026年単週最大級の下落<span class="news-source">— 12/11</span></li>
+    <li>ホルムズ海峡：長期封鎖は継続中。ただし米議会のイラン関与制限が和平交渉の空気を醸成<span class="news-source">— Argus Media</span></li>
+    <li>OPEC+は産量目標現状維持（11/29閣僚会合）：増産自制を継続。今後の油価回復を下支え<span class="news-source">— OPEC</span></li>
+    <li>金（Gold）：FOMC後のドル高と実質金利上昇で$3,652まで下落。ただし地政学リスクと中央銀行買い継続が下支え<span class="news-source">— 12/11</span></li>
+    <li>LNG：ホルムズ封鎖に伴う中東産LNG供給減少が欧州・アジア向けスポット価格を高止まり</li>
+    <li>銅（LME）：中国景気回復期待で下支え。米中貿易停戦延長確認が追い風</li>
+  </ul>
+  <div class="weekly-trend">
+    <strong>週次トレンド（12/8-14）</strong>：油価急落が今週最大の市場インパクト。Brent $84.77はホルムズ封鎖後の安値水準。地政学リスクが実際に緩和するなら$80割れも視野。一方OPEC+の減産維持が下値を支える構図。
+  </div>
+</div>
+
+<!-- Tab 7: 仮想通貨 -->
+<div id="crypto" class="tab-content">
+  <div class="tiles-grid">
+    <div class="tile">
+      <div class="tile-name">BTC/USD</div>
+      <div class="tile-value neutral">$47,385</div>
+      <div class="tile-change up">▼ 年初比-62%</div>
+      <div class="tile-date">12/12</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">ETH/USD</div>
+      <div class="tile-value neutral">$1,463</div>
+      <div class="tile-change neutral">--</div>
+      <div class="tile-date">12/12</div>
+    </div>
+    <div class="tile">
+      <div class="tile-name">BTC年初高値</div>
+      <div class="tile-value neutral">$126,080</div>
+      <div class="tile-change neutral">1月初</div>
+      <div class="tile-date">2026年初</div>
+    </div>
+  </div>
+  <ul class="news-list">
+    <li><span class="badge-important">重要</span><strong>BTC $47,385（12/12）</strong>：年初$126,080の高値から約63%下落。NSA量子コンピュータ警告（12/6）とOpenAI収益目標未達報道が引き金<span class="news-source">— 12/7</span></li>
+    <li>FOMC +25bp（12/9）後のリスクオフムードでBTCも下落圧力が継続<span class="news-source">— 12/9</span></li>
+    <li>$51,000回復後に再び$47,000台に下落。重要サポートは$45,000前後<span class="news-source">— Crypto Briefing, 12/9</span></li>
+    <li>ETH/BTC比率：BTC優位の展開が継続。ETHは$1,400台で推移</li>
+    <li>規制：米国では暗号資産の規制枠組み議論が継続。G20でAIと同様にデジタル資産も議題に</li>
+    <li>機関投資家：FOMC後の実質金利上昇でビットコインETFへの資金流入が一服<span class="news-source">— 市場観測</span></li>
+  </ul>
+  <div class="weekly-trend">
+    <strong>週次トレンド（12/8-14）</strong>：BTC年初比-62%の下落トレンドが継続。量子コンピュータ脅威論とFOMCタカ派が重し。$45,000-50,000レンジでの推移が継続する見込み。機関投資家の動向と規制ニュースが次の方向感を決める。
+  </div>
+</div>
+
+<!-- Tab 8: ウォッチリスト -->
+<div id="watchlist" class="tab-content">
+  <div class="watchlist-empty">
+    <p style="font-size:1.2em; margin-bottom:8px;">👁 ウォッチリストは空です</p>
+    <p>チャットで「◯◯をウォッチリストに追加して」とお伝えいただくと、次回から個別の値動きと関連ニュースをここに表示します。</p>
+    <p style="margin-top:8px; font-size:0.85em; color:#6b7a99;">対応可能: 日本株（銘柄名・コード）、米国株（ティッカー）、通貨ペア（例: EUR/USD）</p>
+  </div>
+</div>
+
+<!-- 経済指標カレンダー -->
+<div class="calendar-section">
+  <h2>📅 経済指標カレンダー</h2>
+  <div class="cal-item">
+    <div class="cal-day important-event">[本日]</div>
+    <div class="cal-time">終日</div>
+    <div class="cal-desc important-event">G20マイアミ Day 1 — Trump主催。各国首脳と会合</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day">[本日]</div>
+    <div class="cal-time">議会</div>
+    <div class="cal-desc">Lutnick商務長官：議会証言（Nvidia輸出規制）</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day important-event">[明日]</div>
+    <div class="cal-time">夜</div>
+    <div class="cal-desc important-event">G20 Day 2 + Trump-Xi晩餐会（Doral）— 米中貿易停戦延長を正式化へ</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day">[明日]</div>
+    <div class="cal-time">08:30 ET</div>
+    <div class="cal-desc">米PPI（11月）<span class="cal-forecast">予想: --</span></div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day important-event">[12/17水]</div>
+    <div class="cal-time">12:00 UTC</div>
+    <div class="cal-desc important-event">BOE（イングランド銀行）政策金利決定<span class="cal-forecast">予想: +25bp → 4.0%</span></div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day important-event">[12/17-18]</div>
+    <div class="cal-time">12/18 JST</div>
+    <div class="cal-desc important-event">日銀政策決定会合 — 1.25%→1.50%利上げがほぼ確実</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day">[12/18木]</div>
+    <div class="cal-time">08:30 ET</div>
+    <div class="cal-desc">米小売売上高（11月）<span class="cal-forecast">予想: --</span></div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day">[12/18木]</div>
+    <div class="cal-time">09:45 ET</div>
+    <div class="cal-desc">フラッシュPMI（米・欧・日本）</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day">[12/19金]</div>
+    <div class="cal-time">終日</div>
+    <div class="cal-desc">米国トリプル・ウィッチング（先物・オプション3種満期）— 大商いに注意</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day">[12/23火]</div>
+    <div class="cal-time">08:30 ET</div>
+    <div class="cal-desc">米PCE（11月）— FRB優先インフレ指標<span class="cal-forecast">予想: --</span></div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-day">[2027/1/10]</div>
+    <div class="cal-time">--</div>
+    <div class="cal-desc">APEC深圳合意（米中追加関税停止）期限 → 延長確認済みにより回避見込み</div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>⚠️ 本ダイジェストは情報提供のみを目的としており、投資助言ではありません。データには遅延・誤りが含まれる場合があります。</p>
+  <p style="margin-top:4px;">生成: 2026-12-14 JST ｜ <a href="archive/">アーカイブ</a> ｜ <a href="glossary.html">用語集</a></p>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
