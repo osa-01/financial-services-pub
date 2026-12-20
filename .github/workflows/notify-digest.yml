@@ -22,13 +22,11 @@ jobs:
           else
             BODY="本日の情勢・市場ダイジェストが更新されました。"
           fi
-          BODY="${BODY}
+          BODY=$(printf '%s\n\nダッシュボード: %s' "$BODY" "https://osa-01.github.io/financial-services-pub/latest.html")
 
-ダッシュボード: https://osa-01.github.io/financial-services-pub/latest.html"
+          PAYLOAD=$(BODY="$BODY" DATE="$DATE" python3 -c 'import json,os; print(json.dumps({"from":"onboarding@resend.dev","to":"kabata.osamu.01@gmail.com","subject":"情勢・市場ダイジェスト "+os.environ["DATE"],"text":os.environ["BODY"]}))')
 
-          BODY_ESCAPED=$(echo "$BODY" | python3 -c "import sys,json; print(json.dumps(sys.stdin.read()))")
-
-          curl -s -X POST https://api.resend.com/emails \
+          curl -sS --fail-with-body -X POST https://api.resend.com/emails \
             -H "Authorization: Bearer $RESEND_API_KEY" \
             -H "Content-Type: application/json" \
-            -d "{\"from\":\"onboarding@resend.dev\",\"to\":\"kabata.osamu.01@gmail.com\",\"subje ${DATE}\",\"text\":${BODY_ESCAPED}}"
+            -d "$PAYLOAD"
