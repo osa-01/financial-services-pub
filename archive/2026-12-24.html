@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>情勢・市場デイリーダイジェスト</title><style>:root{--bg:#0f1420;--card-bg:#1a2032;--card-border:#2a3348;--text-main:#e8ecf4;--text-sub:#9aa5b8;--accent:#4f8cff;--up:#ef5350;--down:#26a69a;--warn:#f4b942;--important:#ff6b6b}
+body{background:var(--bg);color:var(--text-main);font-family:sans-serif;margin:0;padding:12px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}a{color:var(--accent)}
+.banner{background:var(--card-bg);border:1px solid var(--card-border);padding:12px;border-radius:8px;margin:12px 0;font-weight:bold}
+.tabs{display:flex;overflow-x:auto;gap:6px}.tabs button{background:var(--card-bg);color:var(--text-main);border:1px solid var(--card-border);padding:8px 12px;border-radius:6px;white-space:nowrap;cursor:pointer}.tabs button.on{background:var(--accent)}
+.tab{display:none}.tab.on{display:block}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0}
+.tile{background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:10px}.tile small{color:var(--text-sub)}.v{font-size:1.3em;font-weight:bold}
+.badge{background:var(--important);color:#fff;padding:2px 6px;border-radius:4px;font-size:11px}
+.weekly{background:rgba(79,140,255,.08);border-left:3px solid var(--accent);padding:8px;margin-top:12px}
+footer,.cal{color:var(--text-sub);font-size:.85em;margin-top:16px}.cal{background:var(--card-bg);padding:10px;border-radius:8px}</style></head><body>
+<header><h1>情勢・市場デイリーダイジェスト</h1><div>2026-12-23（水）　<a href="glossary.html">📖 用語集</a></div></header>
+<div class="banner">日銀が1.50%へ利上げも円安基調（ドル円161円台）／日経平均は61,438円(12/21)／ホルムズ海峡の緊張継続／BTCは約4.6万ドルで軟調<br><small style="font-weight:normal;color:var(--warn)">※本日分の検索で12/22-23の終値が取得できない項目は12/21時点または「--」としています。</small></div>
+<div class="tabs"><button class="on" onclick="sh(0)">世界情勢</button><button class="" onclick="sh(1)">日本情勢</button><button class="" onclick="sh(2)">株式（日本）</button><button class="" onclick="sh(3)">株式（米国）</button><button class="" onclick="sh(4)">為替・金利</button><button class="" onclick="sh(5)">商品・コモディティ</button><button class="" onclick="sh(6)">仮想通貨</button><button class="" onclick="sh(7)">ウォッチリスト</button></div>
+<div class="tab on" id="t0">
+<ul><li><span class="badge">重要</span> ルムズ海峡：米国の封鎖とイランの機雷・タンカー攻撃で海上交通は停滞が続く（12/14 第5のタンカーが触雷と報道）</li><li>UN事務総長グテーレス氏の任期は12/31終了、後任選びが始動</li><li>米中：G20マイアミ(12/14-15)で貿易停戦延長確認、詳細未発表。APEC深圳合意の追加関税停止は2027/1/10期限</li><li>War on the Rocks『2026年は首脳会談・停戦・リスクと共に閉幕』（12/18）</li></ul>
+<div class="weekly">週次トレンド：直近は中東リスクと米中停戦期限(1/10)が軸。</div>
+</div>
+<div class="tab" id="t1">
+<ul><li><span class="badge">重要</span> 銀が12/18に政策金利を1.50%へ引き上げ（賛成7・反対2）。植田総裁会見で次回利上げ時期の示唆なし</li><li>利上げ後も円売り優勢、ドル円は160.8円台まで下げた後161円台に戻る</li><li>162円付近では為替介入警戒が意識される</li></ul>
+<div class="weekly">週次トレンド：日銀利上げ後も円安基調。</div>
+</div>
+<div class="tab" id="t2">
+<div class="tiles"><div class="tile"><small>日経平均</small><div class="v">61,438.76</div><small>+956.41 (+1.58%) 12/21大引け</small></div><div class="tile"><small>売買代金</small><div class="v">約7.34兆円</div><small>-- 12/21概算</small></div><div class="tile"><small>TOPIX</small><div class="v">--</div><small>-- </small></div></div>
+<ul><li>日経平均は3日続伸、米株高を受けリスク選好</li><li>ソフトバンクGとアドバンテストで約384円押し上げ</li><li>12/22・12/23の終値は検索で確認できず</li></ul>
+<div class="weekly">週次トレンド：AI・半導体関連主導の上昇。</div>
+</div>
+<div class="tab" id="t3">
+<div class="tiles"><div class="tile"><small>S&P 500</small><div class="v">7,349</div><small>+0.7% 12/21報道</small></div><div class="tile"><small>NASDAQ</small><div class="v">--</div><small>+0.5% 12/21報道</small></div><div class="tile"><small>Dow</small><div class="v">--</div><small>+225ドル(+0.5%) 12/21報道</small></div></div>
+<ul><li>S&amp;P500は年初来+7.4%、高値まで約6%</li><li>メガキャップ主導で4日続伸と報道</li><li>※出典間で水準に差があり、数値は参考値</li></ul>
+<div class="weekly">週次トレンド：12月の下げを埋める戻り局面。</div>
+</div>
+<div class="tab" id="t4">
+<div class="tiles"><div class="tile"><small>USD/JPY</small><div class="v">161.64</div><small>+0.12円 12/21</small></div><div class="tile"><small>米10年債</small><div class="v">--</div><small>-- </small></div><div class="tile"><small>日銀政策金利</small><div class="v">1.50%</div><small>12/18引上げ </small></div></div>
+<ul><li>ドル円は日銀決定後の安値160.78円から切り返し</li><li>BOEは4.0%据え置き、ECB+25bp(2.90%)（12/17）</li></ul>
+<div class="weekly">週次トレンド：円売り圧力が続く。</div>
+</div>
+<div class="tab" id="t5">
+<div class="tiles"><div class="tile"><small>金</small><div class="v">~3,700</div><small>-- 12/14参考</small></div><div class="tile"><small>WTI</small><div class="v">~78</div><small>-- 12/14参考</small></div><div class="tile"><small>Brent</small><div class="v">--</div><small>-- </small></div></div>
+<ul><li>原油・金とも最新(12/22-23)の値は未確認</li><li>ホルムズ情勢次第で原油は振れやすい</li></ul>
+<div class="weekly">週次トレンド：数値は古い参考値。</div>
+</div>
+<div class="tab" id="t6">
+<div class="tiles"><div class="tile"><small>BTC/USD</small><div class="v">~45,900</div><small>年初来約-48% 12/21</small></div><div class="tile"><small>ETH/USD</small><div class="v">--</div><small>-- </small></div></div>
+<ul><li>ビットコインは2022年以来最悪の年に向かう</li><li>米スポットETFは6営業日連続流出（約9.02億ドル）</li><li>Standard Charteredが年末予想を6万ドルに引下げ</li><li>節目：下$42,500／上$51,000</li></ul>
+<div class="weekly">週次トレンド：下落トレンド継続。</div>
+</div>
+<div class="tab" id="t7">
+<ul><li>登録銘柄はありません。チャットで「◯◯をウォッチリストに追加して」と伝えてください。</li></ul>
+</div>
+<div class="cal">📅 経済指標カレンダー<br>[今週] 年末ホリデー相場：主要指標・中銀イベントは検索で確認できず（省略）</div>
+<footer>本ページは情報提供のみを目的とし、投資助言ではありません。数値は速報・参考値を含みます。</footer>
+<script>function sh(i){document.querySelectorAll(".tab").forEach((e,j)=>e.classList.toggle("on",i==j));document.querySelectorAll(".tabs button").forEach((e,j)=>e.classList.toggle("on",i==j))}</script></body></html>
