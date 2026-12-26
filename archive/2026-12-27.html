@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情勢・市場デイリーダイジェスト — 2026-12-27</title>
+<style>
+:root {
+  --bg: #0f1420;
+  --card-bg: #1a2032;
+  --card-border: #2a3348;
+  --text-main: #e8ecf4;
+  --text-sub: #9aa5b8;
+  --accent: #4f8cff;
+  --up: #ef5350;
+  --down: #26a69a;
+  --warn: #f4b942;
+  --important: #ff6b6b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.header { background: #111827; border-bottom: 1px solid var(--card-border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.header h1 { font-size: 1.1em; font-weight: 700; color: var(--text-main); }
+.header .meta { font-size: 0.8em; color: var(--text-sub); }
+.header .glossary-link { font-size: 0.85em; background: rgba(79,140,255,0.15); color: var(--accent); padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+
+/* Summary banner */
+.summary-banner { background: #0d1829; border-left: 4px solid var(--important); padding: 10px 16px; margin: 12px 12px 0; border-radius: 0 6px 6px 0; }
+.summary-banner h2 { font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--important); margin-bottom: 6px; }
+.summary-banner ul { padding-left: 18px; }
+.summary-banner li { margin-bottom: 3px; font-size: 0.9em; }
+
+/* Tabs */
+.tab-nav { display: flex; overflow-x: auto; gap: 4px; padding: 10px 12px 0; background: var(--bg); border-bottom: 1px solid var(--card-border); scrollbar-width: none; }
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn { padding: 7px 14px; background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-sub); cursor: pointer; white-space: nowrap; font-size: 0.85em; transition: color 0.15s; }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-btn:hover { color: var(--text-main); }
+
+/* Tab content */
+.tab-content { display: none; padding: 12px; }
+.tab-content.active { display: block; }
+
+/* Cards / tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tile { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; }
+.tile .label { font-size: 0.75em; color: var(--text-sub); margin-bottom: 4px; }
+.tile .value { font-size: 1.3em; font-weight: 700; }
+.tile .change { font-size: 0.8em; margin-top: 2px; }
+.tile .ts { font-size: 0.7em; color: var(--text-sub); margin-top: 2px; }
+.tile.up .value, .tile.up .change { color: var(--up); }
+.tile.down .value, .tile.down .change { color: var(--down); }
+.tile.neutral .value { color: var(--text-main); }
+
+/* News list */
+.news-section h3 { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); margin: 14px 0 6px; }
+.news-list { list-style: none; padding: 0; }
+.news-list li { padding: 6px 0; border-bottom: 1px solid rgba(42,51,72,0.6); font-size: 0.88em; }
+.news-list li:last-child { border-bottom: none; }
+.badge { display: inline-block; background: var(--important); color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-right: 6px; vertical-align: middle; }
+.src { font-size: 0.75em; color: var(--text-sub); margin-left: 6px; }
+
+/* Weekly trend */
+.trend-box { background: rgba(79,140,255,0.08); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 6px 6px 0; margin-top: 12px; font-size: 0.85em; color: var(--text-sub); }
+.trend-box strong { color: var(--text-main); }
+
+/* Calendar */
+.calendar-section { margin: 12px; border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.calendar-section .cal-header { background: #111827; padding: 10px 14px; font-size: 0.85em; font-weight: 600; color: var(--accent); }
+.cal-table { width: 100%; border-collapse: collapse; }
+.cal-table td { padding: 7px 10px; border-bottom: 1px solid rgba(42,51,72,0.5); font-size: 0.82em; }
+.cal-table td:first-child { color: var(--warn); font-weight: 600; white-space: nowrap; width: 55px; }
+.cal-table td:nth-child(2) { color: var(--text-sub); width: 80px; white-space: nowrap; }
+.cal-table tr:last-child td { border-bottom: none; }
+.cal-high { color: var(--important) !important; }
+
+/* Footer */
+.footer { text-align: center; padding: 14px; font-size: 0.75em; color: var(--text-sub); border-top: 1px solid var(--card-border); margin-top: 8px; }
+
+/* Watchlist empty */
+.watchlist-empty { text-align: center; padding: 30px; color: var(--text-sub); font-size: 0.9em; }
+</style>
+</head><body>
+<div class="header"><div><h1>📊 情勢・市場デイリーダイジェスト</h1><div class="meta">2026年12月27日（日） JST &nbsp;|&nbsp; 生成: 06:35 JST &nbsp;|&nbsp; 週末版（直近営業日データ）</div></div><a href="glossary.html" class="glossary-link">📖 用語集</a></div>
+<div class="summary-banner"><h2>🔴 本日の最重要ニュース</h2><ul><li><strong>米11月コアPCE+3.4%（約3年ぶり高水準）、米10年債5%超 → FRB1月追加利上げ観測が約85%</strong></li><li><strong>日銀が12/18に1.50%へ利上げ。ドル円は161円台後半で円安基調継続</strong></li><li><strong>ホルムズ海峡でタンカー3隻攻撃報道、Brent約$90.8</strong></li></ul></div>
+<div class="tab-nav">
+<button class="tab-btn active" onclick="showTab('world')">🌍 世界情勢</button>
+<button class="tab-btn" onclick="showTab('japan')">🇯🇵 日本情勢</button>
+<button class="tab-btn" onclick="showTab('jp-stocks')">📈 株式（日本）</button>
+<button class="tab-btn" onclick="showTab('us-stocks')">🇺🇸 株式（米国）</button>
+<button class="tab-btn" onclick="showTab('fx')">💱 為替・金利</button>
+<button class="tab-btn" onclick="showTab('commodities')">🛢️ 商品</button>
+<button class="tab-btn" onclick="showTab('crypto')">₿ 仮想通貨</button>
+<button class="tab-btn" onclick="showTab('watchlist')">⭐ ウォッチリスト</button></div>
+<div id="world" class="tab-content active"><div class="news-section"><h3>ニュース</h3><ul class="news-list"><li><span class="badge">🔴 重要</span>ホルムズ海峡でタンカー3隻がドローン攻撃を受けたとの報道（バスラ沖）。原油は上値を試す展開で、地政学リスクが継続。<span class="src"><a href="https://investedalpha.com/news/pce-inflation-gdp-and-jobless-claims-land-at-830-oil-rises-on-hormuz-attacks-deere-reports" target="_blank" rel="noopener">InvestedAlpha</a></span></li><li>米中は貿易停戦を約6カ月延長したとの論評（詳細は未確認）。APEC深圳合意の期限（2027/1/10）後の扱いが焦点。<span class="src"><a href="https://mrphilnewton.substack.com/p/the-us-and-china-bought-6-more-months" target="_blank" rel="noopener">Substack</a></span></li><li>ロシア・ウクライナの停戦動向と中東情勢が、エネルギー価格とリスク選好の鍵との週次レビュー。<span class="src"><a href="https://global-view.com/week-in-review-christmas-week-rally/" target="_blank" rel="noopener">Global-View 週次</a></span></li><li><span class="badge">🔴 重要</span>米11月コアPCEは前年比+3.4%と2023年11月以来の高水準。FRBの1月追加利上げ観測が強まる（織り込み約85%との報道）。<span class="src"><a href="https://gsiexchange.com/treasury-yields-hold-above-5-as-gold-slips-under-3-600/" target="_blank" rel="noopener">GSI 週次 12/25</a></span></li></ul><div class="trend-box"><strong>週次トレンド：</strong> インフレ再加速とホルムズ情勢が世界市場の主題。</div></div></div>
+<div id="japan" class="tab-content"><div class="news-section"><h3>ニュース</h3><ul class="news-list"><li><span class="badge">🔴 重要</span>日銀は12/18に7対2で0.25%の利上げを決定、政策金利は1.50%。植田総裁は利上げ継続を示す一方、次の時期は明示せず。<span class="src"><a href="https://www.oanda.jp/lab-education/market_news/weekly-usdjpy-20261219/" target="_blank" rel="noopener">OANDA 12/21</a></span></li><li>ドル円は日銀利上げ直後に161.00円まで下げたが161円台後半へ戻す。円買いは続かず、市場は会見を想定ほどタカ派でないと受け止めた。<span class="src"><a href="https://www.oanda.jp/lab-education/market_news/weekly-usdjpy-20261219/" target="_blank" rel="noopener">OANDA 12/21</a></span></li><li>日経平均・TOPIXの12/26終値は今回の検索で確認できず（--）。年末の薄商い・権利取りの時期。</li></ul><div class="trend-box"><strong>週次トレンド：</strong> 日銀は1.50%へ。次の利上げ時期は未定。</div></div></div>
+<div id="jp-stocks" class="tab-content"><div class="tiles"><div class="tile neutral"><div class="label">日経平均</div><div class="value">--</div><div class="change">前日比 --</div><div class="ts">12/26 未確認</div></div><div class="tile neutral"><div class="label">TOPIX</div><div class="value">--</div><div class="change">前日比 --</div><div class="ts">12/26 未確認</div></div><div class="tile neutral"><div class="label">東証プライム売買代金</div><div class="value">--</div><div class="change">--</div><div class="ts">未確認</div></div></div><div class="news-section"><h3>動向</h3><ul class="news-list"><li>12/26の大引けデータを取得できませんでした。値は後日の更新で補完します。</li><li>円は161円台で推移。輸出株には追い風、米10年債5%超で世界的に株式の割高感への警戒は残る。<span class="src"><a href="https://www.oanda.jp/lab-education/market_news/weekly-usdjpy-20261219/" target="_blank" rel="noopener">OANDA 12/21</a></span></li></ul><div class="trend-box"><strong>週次トレンド：</strong> 日銀1.50%への利上げ（12/18）→米長期金利5%台の高止まり。年末商いは閑散。</div></div></div><div id="us-stocks" class="tab-content"><div class="tiles"><div class="tile up"><div class="label">S&amp;P 500</div><div class="value">7,430.93</div><div class="change">▲ 52.49 (+0.7%)</div><div class="ts">12/24 短縮取引・要検証</div></div><div class="tile up"><div class="label">Nasdaq Composite</div><div class="value">25,187.15</div><div class="change">▲ 158.19 (+0.6%)</div><div class="ts">12/24 短縮取引・要検証</div></div><div class="tile up"><div class="label">Dow Jones</div><div class="value">50,539.15</div><div class="change">▲ 432.69 (+0.9%)</div><div class="ts">12/24 短縮取引・要検証</div></div></div><div class="news-section"><h3>動向</h3><ul class="news-list"><li>クリスマスイブの短縮取引で主要3指数は上昇、S&amp;P500は週間+1.8%。12/25は休場。<span class="src"><a href="https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854" target="_blank" rel="noopener">ABC News 12/24</a></span><span class="src"><a href="https://global-view.com/week-in-review-christmas-week-rally/" target="_blank" rel="noopener">Global-View 週次</a></span></li><li>⚠️ 注意：上記の指数水準は12/17版（S&amp;P6,974等）と乖離が大きく、ソース間の整合性を確認できていません。参考値としてご覧ください。</li><li>「クリスマス週ラリー」でドルは一服、株高。<span class="src"><a href="https://global-view.com/week-in-review-christmas-week-rally/" target="_blank" rel="noopener">Global-View 週次</a></span></li></ul><div class="trend-box"><strong>週次トレンド：</strong> クリスマス週は株高。ただしコアPCE+3.4%・長期金利5%超でFRBの1月追加利上げ観測がリスク。</div></div></div><div id="fx" class="tab-content"><div class="tiles"><div class="tile neutral"><div class="label">USD/JPY</div><div class="value">~161.6</div><div class="change">--</div><div class="ts">12/21 時点・参考</div></div><div class="tile up"><div class="label">米10年債</div><div class="value">~5.03%</div><div class="change">先週 4.98%</div><div class="ts">12/24</div></div><div class="tile neutral"><div class="label">日銀政策金利</div><div class="value">1.50%</div><div class="change">+0.25%</div><div class="ts">12/18決定</div></div><div class="tile neutral"><div class="label">EUR/JPY, GBP/JPY, AUD/JPY</div><div class="value">--</div><div class="change">--</div><div class="ts">未確認</div></div></div><div class="news-section"><h3>動向</h3><ul class="news-list"><li><span class="badge">🔴 重要</span>米10年債利回りは5%台を維持（5.03〜5.04%）。ドル安一服。<span class="src"><a href="https://gsiexchange.com/treasury-yields-hold-above-5-as-gold-slips-under-3-600/" target="_blank" rel="noopener">GSI 週次 12/25</a></span><span class="src"><a href="http://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading" target="_blank" rel="noopener">Kitco 12/24</a></span></li><li>日銀利上げ後もドル円は161円台。次の材料は植田総裁の講演と米PCE。<span class="src"><a href="https://www.oanda.jp/lab-education/market_news/weekly-usdjpy-20261219/" target="_blank" rel="noopener">OANDA 12/21</a></span></li><li>米国債利回りが5%を超え、金は圧迫。<span class="src"><a href="https://www.kitco.com/news/article/2026-12-21/gold-and-silver-prices-ease-as-treasury-yields-breach-5-investors-await-pce" target="_blank" rel="noopener">Kitco 12/21</a></span></li></ul><div class="trend-box"><strong>週次トレンド：</strong> 日銀1.50%・FRB追加利上げ観測・米長期金利5%超。円安基調は継続。</div></div></div><div id="commodities" class="tab-content"><div class="tiles"><div class="tile up"><div class="label">Brent原油</div><div class="value">90.80</div><div class="change">週間 +0.9%</div><div class="ts">12/24</div></div><div class="tile up"><div class="label">WTI原油</div><div class="value">80.93</div><div class="change">--</div><div class="ts">12/24</div></div><div class="tile down"><div class="label">金</div><div class="value">~3,647</div><div class="change">週間 -0.76%</div><div class="ts">先物・12/24 前後</div></div><div class="tile neutral"><div class="label">銀・銅</div><div class="value">--</div><div class="change">--</div><div class="ts">未確認</div></div></div><div class="news-section"><h3>動向</h3><ul class="news-list"><li>Brentは$90.80で週間ほぼ横ばい。ホルムズでのタンカー攻撃報道が下支え。<span class="src"><a href="https://gsiexchange.com/treasury-yields-hold-above-5-as-gold-slips-under-3-600/" target="_blank" rel="noopener">GSI 週次 12/25</a></span><span class="src"><a href="https://investedalpha.com/news/pce-inflation-gdp-and-jobless-claims-land-at-830-oil-rises-on-hormuz-attacks-deere-reports" target="_blank" rel="noopener">InvestedAlpha</a></span></li><li>金は利回り上昇とドルに押され$3,600近辺。2013年以来の年間下落率になる可能性。<span class="src"><a href="https://gsiexchange.com/treasury-yields-hold-above-5-as-gold-slips-under-3-600/" target="_blank" rel="noopener">GSI 週次 12/25</a></span><span class="src"><a href="https://www.cnbc.com/2026/12/21/gold-price-today-metals-federal-reserve.html" target="_blank" rel="noopener">CNBC 12/21</a></span></li></ul><div class="trend-box"><strong>週次トレンド：</strong> 原油は地政学プレミアムで$90前後、金は高金利に押される。</div></div></div><div id="crypto" class="tab-content"><div class="tiles"><div class="tile down"><div class="label">BTC/USD</div><div class="value">~47,000</div><div class="change">--</div><div class="ts">12/23-24 参考（ソース間で相違）</div></div><div class="tile neutral"><div class="label">ETH/USD</div><div class="value">--</div><div class="change">--</div><div class="ts">未確認</div></div></div><div class="news-section"><h3>動向</h3><ul class="news-list"><li>BTCは約$47,000〜48,000。$49,600への反発が失速し、クリスマスのオプション満期を前に軟調。<span class="src"><a href="https://www.bbntimes.com/financial/bitcoin-price-today-btc-47000-christmas-options-expiry" target="_blank" rel="noopener">BBN Times</a></span><span class="src"><a href="https://cointelegraph.com/news/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks" target="_blank" rel="noopener">Cointelegraph</a></span></li><li>ある海外サイトは12/26に$88,000台と報じていましたが、他の全ソースと大きく乖離するため採用していません。</li><li>株や貴金属が最高値圏を試す中、BTCは「サンタラリー」に不参加との指摘。<span class="src"><a href="https://cointelegraph.com/news/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks" target="_blank" rel="noopener">Cointelegraph</a></span></li></ul><div class="trend-box"><strong>週次トレンド：</strong> 11月以降の下落トレンドが継続。ETF資金流出と極度の恐怖センチメント。</div></div></div><div id="watchlist" class="tab-content"><div class="watchlist-empty">登録銘柄はありません。チャットで「◯◯をウォッチリストに追加して」と伝えてください。</div></div>
+<div class="calendar-section"><div class="cal-header">📅 経済指標カレンダー（確認できた範囲）</div><table class="cal-table"><tr><td>[月]</td><td>23:00</td><td>米国 （要確認）12月 ISM製造業景況指数 ※1月は第1営業日</td></tr><tr><td>今週</td><td>--</td><td>日本 年末年始休場（東証は12/30大納会）</td></tr><tr><td>今週</td><td>--</td><td>米国 12/31 年末・1/1 休場、週次失業保険申請</td></tr><tr><td>1月</td><td>--</td><td>FRB 1月FOMCで追加利上げ織り込み約85%（報道）</td></tr></table></div>
+<div class="footer">※数値は検索結果の突き合わせによる速報・参考値。12/25（金）は米市場休場、12/26-27は週末のため直近営業日の値を記載。<br>情報提供のみを目的とし、投資助言ではありません。数値は速報・参考値で、"--" は未確認です。</div>
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body></html>
